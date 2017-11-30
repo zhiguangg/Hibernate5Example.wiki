@@ -4,7 +4,8 @@ Welcome to the Hibernate5Example wiki!
 
   This is a Hibernate 5 Maven project based on http://o7planning.org/en/10201/java-hibernate-tutorial-for-beginners. pom.xml was modified so that it can use H2 DB from WildFly 10 package (and other Server ENVs). The hibernate.cfg.xml also has snippets for Oracle, MySQL and SQL Server connection settings.
 
-  It mainly use annotation for Entity beans.
+  It mainly use annotation for Entity beans.For a brief tutorial of relations: 
+  https://www.javacodegeeks.com/2015/03/hibernate-tutorial.html
 
   The examples covers many ways to query data from Hibernate using HQL. Create Query Object using HQL, create Query Object w/ params using HQL, query a few columns (instead of whole row) using HQL, query a few columns using HQL and JavaBean.
 
