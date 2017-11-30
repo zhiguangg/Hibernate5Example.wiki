@@ -15,9 +15,9 @@ Welcome to the Hibernate5Example wiki!
 ## Requirements:
   * JDK 8
   * Hibernate 5.2.2.Final
-  * WildFly 10. and H2 1.3.173
-  * Eclipse Oxygen
-  * Maven
+  * WildFly 10.1.0.Final and H2 1.3.173
+  * Maven 3.5.2
+  * Eclipse Oxygen Release 4.7.0
 
 ## Steps:
 
