@@ -94,8 +94,10 @@ Welcome to the Hibernate5Example wiki!
        https://docs.oracle.com/middleware/1213/core/MAVEN/config_maven_repo.htm#MAVEN9012
     3. create java classes
     4. configure hibernate. 
-      To run the program,  right click on QueryObjectDemo, run as -> configuration -> project: Hibernate5Example, 
+     
+    5. To run the program,  right click on QueryObjectDemo, run as -> configuration -> project: Hibernate5Example, 
           Main 'class': com.java.hibernate.Hibernate5Example.query.QueryObjectDemo, then click run. 
-      Unique result -> partially works. department getEmployees() return 0 employees in unique result demo -> need further debugging.
-        * file mode solves the problem.
-      if errors caused by "locked by another process...", open task manager and kill the javaw.exe process (might be specific to my computer)
+    Note1:  Unique result -> partially works. department getEmployees() return 0 employees in unique result demo in mem 
+           mode, -> * file mode solves the problem. 
+    Note2:  if errors because of "locked by another process...", open task manager and kill the javaw.exe process. 
+      ==> or better off, call HibernateUtils.shutdown() at the end of main() to close db connection.
