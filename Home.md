@@ -4,9 +4,9 @@ Welcome to the Hibernate5Example wiki!
 
   This is a Hibernate 5 Maven project based on http://o7planning.org/en/10201/java-hibernate-tutorial-for-beginners. 
 
-  WildFly package comes with a lightweight database : H2 database, so for convenience I modified the project to use H2. So pom.xml and hibernate.cfg.xml was modified accordingly. Oracle, MySQL and SQL Server connection settings were also included for future use.
+  WildFly package comes with a lightweight database, H2 database, so for convenience I modified the project to use H2. So pom.xml and hibernate.cfg.xml was modified accordingly. Oracle, MySQL and SQL Server connection settings were also included for future use.
 
-  It mainly use annotation for Entity beans.For a brief tutorial of relations: 
+  It mainly use annotation for Entity beans.For a brief tutorial of relation mapping: 
   https://www.javacodegeeks.com/2015/03/hibernate-tutorial.html
 
   The examples covers many ways to query data from Hibernate using HQL. Create Query Object using HQL, create Query Object w/ params using HQL, query a few columns (instead of whole row) using HQL, query a few columns using HQL and JavaBean.
@@ -25,8 +25,9 @@ Welcome to the Hibernate5Example wiki!
 ## Steps:
 
   1. prepare database: 
-     find the h2 jar in WildFly 10 package, double click it to start the db.
-     populate database with data.
+     1.1 find the h2 jar in WildFly 10 package (wildfly-x.x.x.Final/modules/.../com/h2database/h2/main/), double click it 
+         to start the db. 
+     1.2 populate database with data.
        notes: H2 does not have to_date function, but parsedatetime function, use the following query to insert employee 
          data:       for oracle, MySQL and SQL Server, see http://o7planning.org/en/10117/sample-database
        employee table:
@@ -91,7 +92,7 @@ Welcome to the Hibernate5Example wiki!
       change       <!-- property name="connection.url">jdbc:h2:mem:test</property-->
       to           <property name="connection.url">jdbc:h2:~/test;AUTOCOMMIT=OFF</property>
       * note connection can block after program run. need to use server mode for serious usage.
-      
+
     2. create maven project, modify pom.xml. for oracle see  https://blogs.oracle.com/dev2dev/get-oracle-jdbc-drivers-and-ucp-from-oracle-maven-repository-without-ides
        https://docs.oracle.com/middleware/1213/core/MAVEN/config_maven_repo.htm#MAVEN9012
     3. create java classes
