@@ -2,14 +2,16 @@ Welcome to the Hibernate5Example wiki!
 
 ## Introduction
 
-  This is a Hibernate 5 Maven project based on http://o7planning.org/en/10201/java-hibernate-tutorial-for-beginners. pom.xml was modified so that it can use H2 DB from WildFly 10 package (and other Server ENVs). The hibernate.cfg.xml also has snippets for Oracle, MySQL and SQL Server connection settings.
+  This is a Hibernate 5 Maven project based on http://o7planning.org/en/10201/java-hibernate-tutorial-for-beginners. 
+
+  WildFly package comes with a lightweight database : H2 database, so for convenience I modified the project to use H2. So pom.xml and hibernate.cfg.xml was modified accordingly. Oracle, MySQL and SQL Server connection settings were also included for future use.
 
   It mainly use annotation for Entity beans.For a brief tutorial of relations: 
   https://www.javacodegeeks.com/2015/03/hibernate-tutorial.html
 
   The examples covers many ways to query data from Hibernate using HQL. Create Query Object using HQL, create Query Object w/ params using HQL, query a few columns (instead of whole row) using HQL, query a few columns using HQL and JavaBean.
 
-  It also covers 1) transient to persistent using save(), saveOrUpdate(), persist() and merge(). 2) Persistent to detached w/ evict() and clear(); 3) detached to persistent state using update(), saveOrUpdate(), merge() and refresh().
+  It also covers 1) transient to persistent using save(), saveOrUpdate(), persist() and merge(). 2) Persistent to detached w/ evict() and clear(); 3) detached to persistent state using update(), saveOrUpdate(), merge(), refresh() and lock().
 
   A good explanation of the purpose and use case of some of the above methods can be found: http://www.baeldung.com/hibernate-save-persist-update-merge-saveorupdate 
 
@@ -85,7 +87,7 @@ Welcome to the Hibernate5Example wiki!
         insert into Salary_Grade (GRADE, HIGH_SALARY, LOW_SALARY)
         values (1, 9999, 3001);
       
-      *end up using in mem mode, so Initialized in main program. Will explore in file or server mode later.
+      * for embedded/in-memoery mode, the database was populated in main program. Ended up using embeded/file mode, so
       change       <!-- property name="connection.url">jdbc:h2:mem:test</property-->
       to           <property name="connection.url">jdbc:h2:~/test;AUTOCOMMIT=OFF</property>
       * note connection can block after program run. need to use server mode for serious usage.
